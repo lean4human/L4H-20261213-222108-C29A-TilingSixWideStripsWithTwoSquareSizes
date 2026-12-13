@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-222108-C29A-TilingSixWideStripsWithTwoSquareSizes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "3cd5d09022423a8ae5c728f9d78628440089097bde3d810b8b939ef05d906492",
+      "source": {
+        "revision": "fd6e664ed65c6b20e2576bee217fa224ffd309d9",
+        "path": "README.md",
+        "sha256": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6",
+        "authors": [
+          "Omer Tal"
+        ],
+        "locator": "Section 2.3, tiling strips of width six, page 4",
+        "prior_credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, the $6$ by $n$ rectangle admits a tiling by squares of side lengths $2,3$.",
+          "title": "Tiling strips of width six with two square sizes",
+          "value": "The strip lemma supplies the extension in either dimension by six used in the dimension threshold proof."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，都可以用边长为 $2,3$ 的正方形铺砌 $6$ 乘 $n$ 的矩形。",
+          "title": "用两种正方形铺砌宽度为六的条带",
+          "value": "条带引理提供最小阈值证明中的构造，每次可将一个维度增加六。"
+        }
+      }
+    }
+  }
 }
