@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$6\\times k$ rectangle with $k\\geq 2$",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → SquareTileable (fun s => s = 2 ∨ s = 3) 6 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fd6e664ed65c6b20e2576bee217fa224ffd309d9",
+  "reading": {
+    "en": {
+      "contribution": "The strip lemma supplies the extension in either dimension by six used in the dimension threshold proof.",
+      "credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026.",
+      "motivation": "The strip lemma supplies the extension in either dimension by six used in the dimension threshold proof.",
+      "statement": "For every integer $n\\ge 2$, the $6$ by $n$ rectangle admits a tiling by squares of side lengths $2,3$.",
+      "title": "Tiling strips of width six with two square sizes"
+    },
+    "zh": {
+      "contribution": "条带引理提供最小阈值证明中的构造，每次可将一个维度增加六。",
+      "credit": "Omer Tal，哪些整数矩形需要边长为七的正方形，arXiv 2612.02855 第一版，二〇二六年十二月一日。",
+      "motivation": "条带引理提供最小阈值证明中的构造，每次可将一个维度增加六。",
+      "statement": "对每个整数 $n\\ge 2$，都可以用边长为 $2,3$ 的正方形铺砌 $6$ 乘 $n$ 的矩形。",
+      "title": "用两种正方形铺砌宽度为六的条带"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-222108-C29A-TilingSixWideStripsWithTwoSquareSizes",
+  "review_scope": {
+    "boundary_cases": "The smallest lengths are two and three. Every larger length is a nonnegative combination of these two.",
+    "correspondence": {
+      "conclusion": "For every integer $n\\ge 2$, the $6$ by $n$ rectangle admits a tiling by squares of side lengths $2,3$.",
+      "correspondence": "The strip lemma supplies the extension in either dimension by six used in the dimension threshold proof.",
+      "definitions": "A tiling is a finite set of axis-parallel squares with integer side lengths, contained in the rectangle. Each point of the half-open rectangle belongs to exactly one half-open square. The model allows real corner coordinates. Along any horizontal or vertical line avoiding tile vertices, successive tile widths or heights are integers, so the relevant tile coordinates are integers.",
+      "hypotheses": "Dimensions and allowed side lengths use the bounds written in the proposition.",
+      "reviewer": "site-review-TGjMqYwry3WHuAOE3ioIdDZMs46UYc6AKLLcuSjVjqo",
+      "scope": "Section 2.3, tiling strips of width six, page 4",
+      "source_statement": "$6\\times k$ rectangle with $k\\geq 2$"
+    },
+    "dependencies": "Lean natural and real arithmetic, Mathlib finite sets, and the tile coverage definitions in the file.",
+    "domains": "Natural-number dimensions and side lengths, real corner coordinates, and finite tilings.",
+    "nonvacuity": "Three squares of side length two tile the six by two strip.",
+    "preparer": "site-publication-fd6e664ed65c6b20e2576bee217fa224ffd309d9",
+    "reviewer": "site-review-TGjMqYwry3WHuAOE3ioIdDZMs46UYc6AKLLcuSjVjqo",
+    "source_sha256": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6",
+    "target_digest": "3cd5d09022423a8ae5c728f9d78628440089097bde3d810b8b939ef05d906492"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Omer Tal"
+    ],
+    "locator": "Section 2.3, tiling strips of width six, page 4",
+    "path": "README.md",
+    "prior_credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026.",
+    "revision": "fd6e664ed65c6b20e2576bee217fa224ffd309d9",
+    "sha256": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6"
+  },
+  "source_digest": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6",
+  "sources": {
+    "README.md": {
+      "sha256": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure SquareTile where\n  left : ℝ\n  bottom : ℝ\n  side : ℕ\n\ndef SquareTile.covers (tile : SquareTile) (x y : ℝ) : Prop :=\n  tile.left ≤ x ∧ x < tile.left + tile.side ∧\n  tile.bottom ≤ y ∧ y < tile.bottom + tile.side\n\ndef SquareTiling (h w : ℕ) (tiles : Finset SquareTile) : Prop :=\n  (∀ t ∈ tiles, 0 < t.side ∧ 0 ≤ t.left ∧ 0 ≤ t.bottom ∧\n    t.left + t.side ≤ w ∧ t.bottom + t.side ≤ h) ∧\n  ∀ x y : ℝ, 0 ≤ x → x < w → 0 ≤ y → y < h →\n    ∃! t : SquareTile, t ∈ tiles ∧ t.covers x y\n\ndef SquareTileable (allow : ℕ → Prop) (h w : ℕ) : Prop :=\n  ∃ tiles : Finset SquareTile, SquareTiling h w tiles ∧ ∀ t ∈ tiles, allow t.side\n\ndef needsSevenTile (h w : ℕ) : Prop :=\n  SquareTileable (fun s => 2 ≤ s) h w ∧\n  ¬ SquareTileable (fun s => 2 ≤ s ∧ s ≠ 7) h w\n\ndef allow235 (s : ℕ) : Prop := s = 2 ∨ s = 3 ∨ s = 5\n\ndef allow2357 (s : ℕ) : Prop := allow235 s ∨ s = 7\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → SquareTileable (fun s => s = 2 ∨ s = 3) 6 n\n",
+    "state": "preparing",
+    "target_digest": "3cd5d09022423a8ae5c728f9d78628440089097bde3d810b8b939ef05d906492"
+  },
+  "target_id": "proposition"
+}
