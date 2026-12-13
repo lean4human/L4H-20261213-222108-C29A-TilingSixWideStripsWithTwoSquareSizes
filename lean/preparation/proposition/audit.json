@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "宽二可由三个二方块叠放，宽三可由两个三方块叠放，奇宽先拆一个三。",
+      "clause": "source-claim",
+      "conclusion": "每个合格宽度都可铺，见证无需边长五或七，且不限制宽度的余数。",
+      "definitions": "高度固定六且目标只允许二、三两种边长，完整覆盖半开矩形。",
+      "dependencies": "利用六同时被二与三整除，结合每个合格宽度分成二和三的算术事实。",
+      "hypotheses": "宽度的明确下界是二。源文本没有承诺零或一也适用同一条带构造。",
+      "nonvacuity": "六乘五可用宽二、三拼接铺满，覆盖了需要混用两种尺寸的初始情况。",
+      "quantifiers": "对任意至少为二的自然数宽度给出存在性，铺砌见证可以随宽度改变。",
+      "scope_and_credit": "固定稿第2点3节明确给出宽六条带铺砌及其在阈值归约中的用途。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a833ef42883b3990b9a5aee87e48f26dae997e4aee6222fd7ba4ffe27c8dbeb",
+  "repository": "lean4human/L4H-20261213-222108-C29A-TilingSixWideStripsWithTwoSquareSizes",
+  "reviewer_operation": "site-review-TGjMqYwry3WHuAOE3ioIdDZMs46UYc6AKLLcuSjVjqo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "每个至少为二的自然数是二和三的非负组合，偶数只用二，奇数先取三。高度六被二、三整除，相关底块可沿同高边拼接。 已逐项核对固定版和 Lean 的量词、边界、覆盖及引用。",
+  "source_digest": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6",
+  "target_id": "proposition"
+}

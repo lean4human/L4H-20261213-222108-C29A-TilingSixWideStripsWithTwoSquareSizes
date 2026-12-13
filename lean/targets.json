@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "3cd5d09022423a8ae5c728f9d78628440089097bde3d810b8b939ef05d906492",
-      "source": {
-        "revision": "fd6e664ed65c6b20e2576bee217fa224ffd309d9",
-        "path": "README.md",
-        "sha256": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6",
-        "authors": [
-          "Omer Tal"
-        ],
-        "locator": "Section 2.3, tiling strips of width six, page 4",
-        "prior_credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 2$, the $6$ by $n$ rectangle admits a tiling by squares of side lengths $2,3$.",
@@ -35,7 +23,43 @@
           "title": "用两种正方形铺砌宽度为六的条带",
           "value": "条带引理提供最小阈值证明中的构造，每次可将一个维度增加六。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest lengths are two and three. Every larger length is a nonnegative combination of these two.",
+        "correspondence": {
+          "conclusion": "For every integer $n\\ge 2$, the $6$ by $n$ rectangle admits a tiling by squares of side lengths $2,3$.",
+          "correspondence": "The strip lemma supplies the extension in either dimension by six used in the dimension threshold proof.",
+          "definitions": "A tiling is a finite set of axis-parallel squares with integer side lengths, contained in the rectangle. Each point of the half-open rectangle belongs to exactly one half-open square. The model allows real corner coordinates. Along any horizontal or vertical line avoiding tile vertices, successive tile widths or heights are integers, so the relevant tile coordinates are integers.",
+          "hypotheses": "Dimensions and allowed side lengths use the bounds written in the proposition.",
+          "reviewer": "site-review-TGjMqYwry3WHuAOE3ioIdDZMs46UYc6AKLLcuSjVjqo",
+          "scope": "Section 2.3, tiling strips of width six, page 4",
+          "source_statement": "$6\\times k$ rectangle with $k\\geq 2$"
+        },
+        "dependencies": "Lean natural and real arithmetic, Mathlib finite sets, and the tile coverage definitions in the file.",
+        "domains": "Natural-number dimensions and side lengths, real corner coordinates, and finite tilings.",
+        "evidence": {
+          "audit_sha256": "b6816bad24192355ec8128d3a67444665023d64917daefe8163cf82e9695a673",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a833ef42883b3990b9a5aee87e48f26dae997e4aee6222fd7ba4ffe27c8dbeb"
+        },
+        "nonvacuity": "Three squares of side length two tile the six by two strip.",
+        "preparer": "site-publication-fd6e664ed65c6b20e2576bee217fa224ffd309d9",
+        "reviewer": "site-review-TGjMqYwry3WHuAOE3ioIdDZMs46UYc6AKLLcuSjVjqo",
+        "source_sha256": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6",
+        "target_digest": "3cd5d09022423a8ae5c728f9d78628440089097bde3d810b8b939ef05d906492"
+      },
+      "source": {
+        "authors": [
+          "Omer Tal"
+        ],
+        "locator": "Section 2.3, tiling strips of width six, page 4",
+        "path": "README.md",
+        "prior_credit": "Omer Tal, Which Integer Rectangles Require a Square of Side Length Seven, arXiv 2612.02855 version one, 1 December 2026.",
+        "revision": "fd6e664ed65c6b20e2576bee217fa224ffd309d9",
+        "sha256": "ddd93e72031a6c645d6fca17fe884b4b4f4d53c452c2578cb1990d29803202d6"
+      },
+      "state": "ready",
+      "target_digest": "3cd5d09022423a8ae5c728f9d78628440089097bde3d810b8b939ef05d906492"
     }
   }
 }
